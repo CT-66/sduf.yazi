@@ -1,10 +1,9 @@
 # sduf.yazi
 
-A [Yazi](https://github.com/sxyazi/yazi) plugin that adds a storage (disk) space meter to the status bar, showing used/total space with a percentage-based fill bar and rounded caps.
+A [Yazi](https://github.com/sxyazi/yazi) plugin that adds a storage (disk) space meter to the status bar, showing used/total space.
 
-```
- 47G/85G 55%  ██████████░░░░░░░░░░  ← rendered on the status bar
-```
+<img width="1040" height="105" alt="image" src="https://github.com/user-attachments/assets/a5d5c1dd-2776-427f-81d1-4867d3af080a" />
+
 
 ## Requirements
 

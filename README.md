@@ -4,10 +4,14 @@ A [Yazi](https://github.com/sxyazi/yazi) plugin that adds a storage (disk) space
 
 <img width="1040" height="105" alt="image" src="https://github.com/user-attachments/assets/a5d5c1dd-2776-427f-81d1-4867d3af080a" />
 
-
 ## Requirements
 
 - [Yazi](https://github.com/sxyazi/yazi) v25.5.28+
+
+### Dependencies
+
+- `df` and `awk` — both are available on Linux/macOS/BSD by default; Windows is not supported.
+- A [Nerd Font](https://www.nerdfonts.com/) in your terminal for the default `border_open` (``) and `border_close` (``) glyphs. If you don't use one, override them with `border_open`/`border_close` in `setup()`.
 
 ## Installation
 
@@ -46,20 +50,20 @@ require("sduf"):setup({
 })
 ```
 
-| Option           | Default     | Description                                   |
-| ---------------- | ----------- | --------------------------------------------- |
-| `filled_bg`      | `#227d02`   | Bar color under normal usage                  |
-| `filled_bg_warn` | `#a27001`   | Bar color once usage reaches `warn_at`        |
-| `filled_bg_danger` | `#991237` | Bar color once usage reaches `danger_at`      |
-| `unfilled_bg`    | `#45475A`   | Color of the empty track                      |
-| `text_fg`        | `#FFFFFF`   | Text color inside the bar                     |
-| `error_fg`       | `red`       | Color of the `Disk: ??` fallback              |
-| `warn_at`        | `75`        | Warning threshold in percent                  |
-| `danger_at`      | `90`        | Danger threshold in percent                   |
-| `border_open`    | ``          | Left cap character of the bar                 |
-| `border_close`   | ``          | Right cap character of the bar                |
-| `margin`         | ` `         | Padding around the meter                      |
-| `position`       | `2900`      | Status bar priority (lower = further left)    |
+| Option             | Default   | Description                                |
+| ------------------ | --------- | ------------------------------------------ |
+| `filled_bg`        | `#227d02` | Bar color under normal usage               |
+| `filled_bg_warn`   | `#a27001` | Bar color once usage reaches `warn_at`     |
+| `filled_bg_danger` | `#991237` | Bar color once usage reaches `danger_at`   |
+| `unfilled_bg`      | `#45475A` | Color of the empty track                   |
+| `text_fg`          | `#FFFFFF` | Text color inside the bar                  |
+| `error_fg`         | `red`     | Color of the `Disk: ??` fallback           |
+| `warn_at`          | `75`      | Warning threshold in percent               |
+| `danger_at`        | `90`      | Danger threshold in percent                |
+| `border_open`      | ``       | Left cap character of the bar              |
+| `border_close`     | ``       | Right cap character of the bar             |
+| `margin`           | ` `       | Padding around the meter                   |
+| `position`         | `2900`    | Status bar priority (lower = further left) |
 
 ## License
 

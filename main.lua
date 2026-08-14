@@ -24,18 +24,15 @@ local setup = ya.sync(function(state, conf)
 	Status:children_add(function(_)
 		local c = state.conf
 
-		local cmd_ht = "df -h . 2>/dev/null | awk 'NR==2 {printf \"%s/%s\", $3, $2}'"
-		local pipe_ht = io.popen(cmd_ht)
-		local used_total = pipe_ht and pipe_ht:read("*a"):gsub("%s+$", "") or "??"
-		if pipe_ht then
-			pipe_ht:close()
+		local pipe = io.popen("df -h . 2>/dev/null | awk 'NR==2 {printf \"%s/%s %s\", $3, $2, $5}'")
+		local raw = pipe and pipe:read("*a") or ""
+		if pipe then
+			pipe:close()
 		end
 
-		local cmd_perc = "df . 2>/dev/null | awk 'NR==2 {printf \"%d%%\", $5}'"
-		local pipe_perc = io.popen(cmd_perc)
-		local percent = pipe_perc and pipe_perc:read("*a"):gsub("%s+$", "") or "??"
-		if pipe_perc then
-			pipe_perc:close()
+		local used_total, percent = raw:match("^(%S+/%S+)%s+(%d+%%)$")
+		if not used_total then
+			used_total, percent = "??", "??"
 		end
 
 		local display = c.margin .. used_total .. c.margin .. percent .. c.margin

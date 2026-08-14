@@ -21,20 +21,54 @@ local setup = ya.sync(function(state, conf)
 	end
 	state._done = true
 
+	-- Cache df output, refetch when the directory changes
+	local cached = { used_total = "??", percent = "??" }
+	local df_handle
+	local started = false
+
+	local function refresh(cwd)
+		if df_handle then
+			df_handle:abort()
+		end
+		-- Run df in the background (doesn't freeze the UI)
+		df_handle = ya.async(function()
+			local output = Command("df"):arg({ "-h", tostring(cwd) }):output()
+
+			-- Grab the 2nd line, split it into columns (FS, Size, Used, Avail, Use%)
+			local data = (output and output.stdout or ""):match("[^\n]+\n([^\n]+)")
+			local cols = {}
+			if data then
+				for token in data:gmatch("%S+") do
+					cols[#cols + 1] = token
+				end
+			end
+
+			local used_total = cols[2] and (cols[3] .. "/" .. cols[2]) or "??"
+			local percent = cols[5] or "??"
+
+			cached.used_total, cached.percent = used_total, percent
+			df_handle = nil
+			ui.render()
+		end)
+	end
+
+	-- Refetch on every directory change (g shortcuts, arrows, back/forward, ...)
+	ps.sub("cd", function()
+		refresh(cx.active.current.cwd)
+	end)
+
 	Status:children_add(function(_)
 		local c = state.conf
 
-		local pipe = io.popen("df -h . 2>/dev/null | awk 'NR==2 {printf \"%s/%s %s\", $3, $2, $5}'")
-		local raw = pipe and pipe:read("*a") or ""
-		if pipe then
-			pipe:close()
+		-- First render, before any cd event: cx is only valid here
+		if not started then
+			started = true
+			refresh(cx.active.current.cwd)
 		end
 
-		local used_total, percent = raw:match("^(%S+/%S+)%s+(%d+%%)$")
-		if not used_total then
-			used_total, percent = "??", "??"
-		end
+		local used_total, percent = cached.used_total, cached.percent
 
+		-- Fill the bar based on usage percentage
 		local display = c.margin .. used_total .. c.margin .. percent .. c.margin
 		local num = tonumber(percent:match("%d+"))
 
@@ -50,6 +84,7 @@ local setup = ya.sync(function(state, conf)
 		end
 
 		local len = #display
+		-- Where to cut the bar: 0% = empty, 100% = full
 		local split_idx = math.floor((num / 100) * len)
 
 		local s1 = display:sub(1, split_idx)

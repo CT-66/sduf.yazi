@@ -10,7 +10,7 @@ A [Yazi](https://github.com/sxyazi/yazi) plugin that adds a storage (disk) space
 
 ### Dependencies
 
-- `df` and `awk` — both are available on Linux/macOS/BSD by default; Windows is not supported.
+- `df` — Command available on Linux/macOS/BSD by default; Windows is not supported.
 - A [Nerd Font](https://www.nerdfonts.com/) in your terminal for the default `border_open` (``) and `border_close` (``) glyphs. If you don't use one, override them with `border_open`/`border_close` in `setup()`.
 
 ## Installation

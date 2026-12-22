@@ -100,7 +100,8 @@ local setup = ya.sync(function(state, conf)
 			ui.Span(s2):bg(c.unfilled_bg):fg(c.text_fg),
 			ui.Span(c.border_close):fg(right_cap_color),
 		})
-	end, conf.position, Status.CENTER)
+	-- end, conf.position, Status.CENTER)
+	end, conf.position, Status.RIGHT)
 end)
 
 return {

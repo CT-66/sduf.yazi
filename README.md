@@ -16,7 +16,7 @@ A [Yazi](https://github.com/sxyazi/yazi) plugin that adds a storage (disk) space
 ## Installation
 
 ```sh
-ya pkg add shafayetejaman/sduf
+ya pkg add CT-66/sduf
 ```
 
 ## Usage
